@@ -1,0 +1,57 @@
+# Sample Mapping Configuration for Hotel Shibuya CSV → Gappy Activity Schema
+# ホテル渋谷CSV → Gappyアクティビティスキーマのサンプルマッピング設定
+
+# Column mapping: Defines how CSV column names map to GappyActivity fields
+# カラムマッピング: CSVカラム名がGappyActivityフィールドにどうマッピングされるかを定義
+column_mapping:
+  # Identifiers / 識別子
+  id: "Activity ID"
+  # Note: partner_id is set via CLI argument, not from CSV
+  # 注: partner_idはCSVからではなく、CLI引数で設定されます
+
+  # Basic information / 基本情報
+  title: "Title"
+  description: "Description"
+  category: "Category"
+  tags: "Tags"  # Will be split by comma / カンマで分割されます
+
+  # Location / 位置情報
+  lat: "Latitude"
+  lng: "Longitude"
+  address: "Address"
+  city: "City"
+  country: "Country"
+
+  # Activity details / アクティビティ詳細
+  duration_minutes: "Duration (minutes)"
+  price_from: "Price From"
+  price_to: "Price To"
+  currency: "Currency"
+  meeting_point: "Meeting Point"
+  language: "Language"
+  image_url: "Image URL"
+
+  # Status / ステータス
+  is_active: "Is Active"  # Will be converted to boolean / ブール値に変換されます
+
+# Default values: Used when CSV cell is empty or missing
+# デフォルト値: CSVセルが空または欠落している場合に使用
+defaults:
+  currency: "JPY"
+  language: "en"
+  is_active: true
+  country: "Japan"
+
+# Transformations: Special processing for specific fields
+# 変換: 特定フィールドの特別な処理
+transforms:
+  # Split comma-separated tags into a list
+  # カンマ区切りのタグをリストに分割
+  tags:
+    type: "split_comma"
+
+  # Convert string values to boolean for is_active field
+  # is_activeフィールドの文字列値をブール値に変換
+  # Accepts: yes/no, true/false, 1/0, y/n, active/inactive, enabled/disabled
+  is_active:
+    type: "bool_from_str"
